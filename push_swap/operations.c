@@ -5,217 +5,91 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 15:38:10 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/02 20:48:18 by ahsebban         ###   ########.fr       */
+/*   Created: 2026/12/05 14:25:03 by ahsebban          #+#    #+#             */
+/*   Updated: 2026/12/06 20:21:41 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-int	stack_size(t_node *stack)
+void	do_sa(t_stack **a, t_ops *ops)
 {
-	int	size;
-
-	size = 0;
-	while (stack != NULL)
-	{
-		size++;
-		stack = stack->next;
-	}
-	return (size);
+	swap(a);
+	(ops->sa)++;
+	(ops->total_ops)++;
+	printf("sa\n");
 }
 
-void	print(t_node *top)
+void	do_sb(t_stack **b, t_ops *ops)
 {
-	while (top != NULL)
-	{
-		printf("%d ", top->data);
-		top = top->next;
-	}
+	swap(b);
+	(ops->sb)++;
+	(ops->total_ops)++;
+	printf("sb\n");
 }
 
-void	free_stack(t_node *stack)
+void	do_ss(t_stack **a, t_stack **b, t_ops *ops)
 {
-	t_node	*temp;
-	
-	while(stack != NULL)
-	{
-		temp = stack;
-		stack = stack->next;
-		free(temp);
-	}
-	temp = NULL;
+	do_sa(a, ops);
+	do_sb(b, ops);
 }
 
-t_node	*pop(t_node *stack)
+void	do_pa(t_stack **a, t_stack **b, t_ops *ops)
 {
-	t_node	*node;
-	
-	if (stack == NULL)
-		return (stack);
-	node = stack;
-	stack = stack->next;
-	free(node);
-	node = NULL;
-	return (stack);
+	push(a, b);
+	(ops->pa)++;
+	(ops->total_ops)++;
+	printf("pa\n");
 }
 
-t_node	*push_stack(int data, t_node *top)
+void	do_pb(t_stack **a,t_stack **b, t_ops *ops)
 {
-	t_node *newNode;
-	newNode = malloc(sizeof(*newNode));
-	if (newNode == NULL)
-		exit(1);
-	newNode->data = data;
-	newNode->next = top;
-	top = newNode;
-	return (top);
+	push(b, a);
+	(ops->pb)++;
+	(ops->total_ops)++;
+	printf("pb\n");
 }
 
-void	push(t_node **stack_to_push, t_node **stack_to_pop)
+void	do_ra(t_stack **a, t_ops *ops)
 {
-	t_node	*node;
-	int		data;
-
-	if (*stack_to_pop == NULL)
-		return;
-	node = *stack_to_pop;
-	*stack_to_push = push_stack(node->data, *stack_to_push);
-	*stack_to_pop = pop(*stack_to_pop);
+	rotate(a);
+	(ops->ra)++;
+	(ops->total_ops)++;
+	printf("ra\n");
 }
 
-void	swap(t_node **stack)
+void	do_rb(t_stack **b, t_ops *ops)
 {
-	t_node	*temp1;
-	int		data1;
-
-	if (stack_size(*stack) < 2)
-		return;
-	temp1 = *stack;
-	data1 = temp1->data;
-	temp1->data = temp1->next->data;
-	temp1->next->data = data1;
+	rotate(b);
+	(ops->rb)++;
+	(ops->total_ops)++;
+	printf("rb\n");
 }
 
-void	rotate(t_node **stack)
+void	do_rr(t_stack **a, t_stack **b, t_ops *ops)
 {
-	t_node	*temp;
-	t_node	*temp2;
-
-	if (*stack == NULL)
-		return;
-	temp = *stack;
-	temp2 = malloc(sizeof(t_node));
-	if (temp2 == NULL)
-		exit(1);
-	temp2->data = temp->data;
-	temp2->next = NULL;
-	while (temp->next != NULL)
-	{
-		temp = temp->next;
-	}
-	temp->next = temp2;
-	*stack = pop(*stack);
+	do_ra(a, ops);
+	do_rb(b, ops);
 }
 
-void	reverse_rotate(t_node **stack)
+void	do_rra(t_stack **a, t_ops *ops)
 {
-	t_node	*last;
-	t_node	*prev;
-	int		data;
-
-	if (*stack == NULL || (*stack)->next == NULL)
-		return;
-	last = *stack;
-	prev = NULL;
-	while (last->next != NULL)
-	{
-		prev = last;
-		last = last->next;
-	}
-	data = last->data;
-	free(prev->next);
-	prev->next = NULL;
-	*stack = push_stack(data, *stack);
+	rrotate(a);
+	(ops->rra)++;
+	(ops->total_ops)++;
+	printf("rra\n");
 }
 
-int	main(void)
+void	do_rrb(t_stack **b, t_ops *ops)
 {
-	t_node	*stack_a;
-	t_node	*stack_b;
+	rrotate(b);
+	(ops->rrb)++;
+	(ops->total_ops)++;
+	printf("rrb\n");
+}
 
-	stack_a = NULL;
-	stack_b = NULL;
-
-	stack_a = push_stack(8, stack_a);
-	stack_a = push_stack(5, stack_a);
-	stack_a = push_stack(6, stack_a);
-	stack_a = push_stack(3, stack_a);
-	stack_a = push_stack(1, stack_a);
-	stack_a = push_stack(2, stack_a);
-
-	printf("stack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	
-	/* Exec sa */
-	swap(&stack_a);
-	
-	printf("\nstack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	
-	/* Exec pb pb pb */
-	push(&stack_b, &stack_a);
-	push(&stack_b, &stack_a);
-	push(&stack_b, &stack_a);
-
-	printf("\nstack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	
-	/* Exec ra rb (equiv. to rr) */
-	rotate(&stack_a);
-	rotate(&stack_b);
-
-	printf("\nstack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	
-	/* Exec rra rrb (equiv. to rrr) */
-	reverse_rotate(&stack_a);
-	reverse_rotate(&stack_b);
-
-	printf("\nstack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	
-	/* Exec sa */
-	swap(&stack_a);
-
-	printf("\nstack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	
-	/* Exec pa pa pa */
-	push(&stack_a, &stack_b);
-	push(&stack_a, &stack_b);
-	push(&stack_a, &stack_b);
-
-	printf("\nstack a: ");
-	print(stack_a);
-	printf("\nstack b: ");
-	print(stack_b);
-	printf("\n");
-
-	free_stack(stack_a);
-	free_stack(stack_b);
-	return (0);
+void	do_rrr(t_stack **a, t_stack **b, t_ops *ops)
+{
+	do_rra(a, ops);
+	do_rrb(b, ops);
 }
