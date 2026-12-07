@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 09:40:50 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/06 20:53:53 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:31:02 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,8 @@ typedef struct s_ops
 	int	total_ops;
 }	t_ops;
 
-t_stack	*simple_sort(t_stack *stack_a, t_ops *ops);
+t_stack	*min_simple_sort(t_stack *stack_a, t_ops *ops);
+//t_stack	*simple_sort(t_stack *stack_a, t_ops *ops);
 float 	compute_disorder(t_stack *stack);
 
 int		stack_size(t_stack *stack);
