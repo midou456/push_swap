@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:19:02 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/07 18:58:18 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:47:34 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	distance_from_top(t_stack *stack, int elt)
 	return (-1);
 }
 
-t_stack	*min_simple_sort(t_stack *stack_a, t_ops *ops)
+void	min_simple_sort(t_stack *stack_a, t_ops *ops)
 {
 	t_stack	*stack_b;
 	int		size;
@@ -79,5 +79,4 @@ t_stack	*min_simple_sort(t_stack *stack_a, t_ops *ops)
 	}
 	while (stack_b != NULL)
 		do_pa(&stack_a, &stack_b, ops);
-	return (stack_a);
 }

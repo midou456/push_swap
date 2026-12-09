@@ -1,36 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   operations3.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 17:00:18 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/04 14:42:59 by ahsebban         ###   ########.fr       */
+/*   Created: 2026/12/09 11:26:09 by ahsebban          #+#    #+#             */
+/*   Updated: 2026/12/09 14:54:04 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-float	compute_disorder(t_stack *stack)
+void	do_rra(t_stack **a, t_ops *ops)
 {
-	t_stack	*temp;
-	float	mistakes;
-	float	total_pairs;
+	rrotate(a);
+	(ops->rra)++;
+	(ops->total_ops)++;
+	ft_printf("rra\n");
+}
 
-	mistakes = 0.0;
-	total_pairs = 0.0;
-	while (stack != NULL)
-	{
-		temp = stack->next;
-		while (temp != NULL)
-		{
-			total_pairs++;
-			if (stack->data > temp->data)
-				mistakes++;
-			temp = temp->next;
-		}
-		stack = stack->next;
-	}
-	return (mistakes / total_pairs);
+void	do_rrb(t_stack **b, t_ops *ops)
+{
+	rrotate(b);
+	(ops->rrb)++;
+	(ops->total_ops)++;
+	ft_printf("rrb\n");
+}
+
+void	do_rrr(t_stack **a, t_stack **b, t_ops *ops)
+{
+	do_rra(a, ops);
+	do_rrb(b, ops);
 }
