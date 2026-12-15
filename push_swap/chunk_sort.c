@@ -6,13 +6,13 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:56:41 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/09 19:48:30 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:25:27 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	assign_ranks(t_stack *stack_a)
+void	assign_ranks(t_stack *stack_a)
 {
 	t_stack	*cur;
 	t_stack	*cmp;

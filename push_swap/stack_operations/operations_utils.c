@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 09:31:19 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/09 20:00:45 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:18:06 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,37 +37,6 @@ void	swap(t_stack **stack)
 	temp1->next->data = data1;
 }
 
-void	rotate(t_stack **stack)
-{
-	t_stack	*temp;
-
-	if (*stack == NULL || (*stack)->next == NULL)
-		return ;
-	temp = *stack;
-	while (temp->next != NULL)
-		temp = temp->next;
-	temp->next = *stack;
-	temp = temp->next;
-	*stack = (*stack)->next;
-	temp->next = NULL;
-}
-
-void	rrotate(t_stack **stack)
-{
-	t_stack	*temp;
-	t_stack	*temp2;
-
-	if (*stack == NULL || (*stack)->next == NULL)
-		return ;
-	temp = *stack;
-	while (temp->next->next != NULL)
-		temp = temp->next;
-	temp2 = temp->next;
-	temp2->next = *stack;
-	temp->next = NULL;
-	*stack = temp2;
-}
-
 int	stack_size(t_stack *stack)
 {
 	int	size;
@@ -81,4 +50,15 @@ int	stack_size(t_stack *stack)
 		stack = stack->next;
 	}
 	return (size);
+}
+
+int	last_in_stack(t_stack *stack)
+{
+	if (stack == NULL)
+		exit(1);
+	while (stack->next != NULL)
+	{
+		stack = stack->next;
+	}
+	return (stack->data);
 }

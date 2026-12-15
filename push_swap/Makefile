@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g
 AR = ar rcs
 RM = rm -rf
 
@@ -20,6 +20,7 @@ SRC = parsing/count_numeric_arg.c \
 	min_simple_sort.c \
 	chunk_sort.c \
 	complex_sort.c \
+	merge_sort.c \
 	push_swap.c
 
 OBJ = $(SRC:.c=.o)

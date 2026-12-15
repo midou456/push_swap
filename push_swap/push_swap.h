@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 09:40:50 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/09 20:00:21 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:28:44 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,12 @@ t_stack	*get_stack(int argc, char **argv, t_stack_info *info);
 
 void	min_simple_sort(t_stack *stack_a, t_ops *ops);
 void	chunk_sort(t_stack *stack_a, t_ops *ops);
+void	merge_sort(t_stack *stack_a, t_ops *ops);
+void	sort_merge(t_stack *a, t_ops *ops);
 
 int		stack_size(t_stack *stack);
-int		pop(t_stack **stack);
+int		last_in_stack(t_stack *stack);
+void	assign_ranks(t_stack *stack_a);
 
 void	push(t_stack **stack_to_push, t_stack **stack_to_pop);
 void	swap(t_stack **stack);

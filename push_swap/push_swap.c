@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:02:26 by helabiad          #+#    #+#             */
-/*   Updated: 2026/12/09 19:58:35 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:40:28 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static void	select_startegy(t_stack_info *info)
 
 static t_stack	*sort(t_stack *stack_a, t_stack_info *info, t_ops *ops)
 {
-	info->strategy = 1;
+	info->strategy = 2;
 	if (info->strategy == 4)
 		select_startegy(info);
 	if (info->strategy == 1)
@@ -59,6 +59,7 @@ static t_stack	*sort(t_stack *stack_a, t_stack_info *info, t_ops *ops)
 	{
 		info->strategy_name = "Complex";
 		info->complexity = "O(nlog(n))";
+		sort_merge(stack_a, ops);
 	}
 	return (stack_a);
 }
@@ -78,7 +79,6 @@ void	push_swap(int argc, char **argv)
 		return ;
 	if (argc > 2)
 		stack_a = sort(stack_a, &info, &ops);
-	print_stack(stack_a);
 	ft_printf("\n");
 	if (bench == 1)
 		print_benchmark(ops, info);
