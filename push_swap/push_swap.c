@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:02:26 by helabiad          #+#    #+#             */
-/*   Updated: 2026/12/15 18:40:28 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:25:48 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,12 @@
 static void	print_benchmark(t_ops ops, t_stack_info info)
 {
 	int	i;
-
-	ft_printf("[bench] disorder:  ");
+	
+	ft_printf("[bench] disorder:  %f%%\n", info.disorder);
 	ft_printf("%d.", (int)info.disorder);
 	i = (int)(info.disorder * 100);
-	ft_printf("%d%%\n", i % 100);
+	ft_printf("%d", (i / 10) % 10);
+	ft_printf("%d%%\n", i % 10);
 	ft_printf("[bench] strategy:  %s / %s\n", info.strategy_name, info.complexity);
 	ft_printf("[bench] total_ops:  %d\n", ops.total_ops);
 	ft_printf("[bench] sa: %d  sb:  %d  ", ops.sa, ops.sb);
@@ -40,7 +41,7 @@ static void	select_startegy(t_stack_info *info)
 
 static t_stack	*sort(t_stack *stack_a, t_stack_info *info, t_ops *ops)
 {
-	info->strategy = 2;
+	info->strategy = 3;
 	if (info->strategy == 4)
 		select_startegy(info);
 	if (info->strategy == 1)
@@ -59,7 +60,7 @@ static t_stack	*sort(t_stack *stack_a, t_stack_info *info, t_ops *ops)
 	{
 		info->strategy_name = "Complex";
 		info->complexity = "O(nlog(n))";
-		sort_merge(stack_a, ops);
+		radix_sort(stack_a, ops);
 	}
 	return (stack_a);
 }

@@ -6,7 +6,7 @@
 /*   By: ahsebban <ahsebban@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 09:40:50 by ahsebban          #+#    #+#             */
-/*   Updated: 2026/12/15 13:28:44 by ahsebban         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:08:44 by ahsebban         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,20 @@ typedef struct s_stack_info
 	float	disorder;
 	int		word_count;
 	int		strategy;
+	int		strategy_flags[4];
+	int		bench;
+	int		index;
 	char	*strategy_name;
 	char	*complexity;
 }	t_stack_info;
 
+typedef enum en_strategy
+{
+	simple,
+	medium,
+	complex,
+	adaptive
+}	t_en_strategy;
 
 t_stack	*get_stack(int argc, char **argv, t_stack_info *info);
 
@@ -58,6 +68,7 @@ void	min_simple_sort(t_stack *stack_a, t_ops *ops);
 void	chunk_sort(t_stack *stack_a, t_ops *ops);
 void	merge_sort(t_stack *stack_a, t_ops *ops);
 void	sort_merge(t_stack *a, t_ops *ops);
+void	radix_sort(t_stack *stack_a, t_ops *ops);
 
 int		stack_size(t_stack *stack);
 int		last_in_stack(t_stack *stack);

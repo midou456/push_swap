@@ -21,6 +21,7 @@ SRC = parsing/count_numeric_arg.c \
 	chunk_sort.c \
 	complex_sort.c \
 	merge_sort.c \
+	radix_sort.c \
 	push_swap.c
 
 OBJ = $(SRC:.c=.o)
